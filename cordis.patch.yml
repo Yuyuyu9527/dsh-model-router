@@ -1,0 +1,77 @@
+# Model Router — Loader patch. The `config` block is the prefilled rule set so
+# the router works on first install; edit it (or use the settings page) to taste.
+#
+# 2026-12 tuning: xiaomi (MiMo) models are free now, so every automatic rule
+# routes there. Paid premium models are reachable ONLY through manual #tags
+# (`#旗舰`, `#kimi`, …) — entries written with a leading `#` are tag-only and
+# never fire on ordinary prose. `default` is intentionally empty: when nothing
+# matches, the call keeps its configured model (agent-default-model, i.e. free
+# MiMo) and explicitly selected subagent models are left alone.
+- insert:
+    - id: model-router
+      name: '@local/model-router'
+      config:
+        enabled: true
+        # Fallback left empty on purpose: no rule matched → keep the call's own
+        # model (MiMo via agent-default-model). Fill provider/model to force a
+        # fallback instead.
+        default: {}
+        # Ordered rules: a manual #tag in the message wins first, otherwise the
+        # first rule with a matching keyword (case-insensitive substring) applies.
+        rules:
+          # ---- manual #tag channels (tag-only, `#`-prefixed entries) ----
+          - id: premium
+            label: 旗舰（#旗舰 / #kimi 手动）
+            match: ['#旗舰', '#kimi']
+            provider: ppio
+            model: moonshotai/kimi-k3.1-pro
+          - id: deepseek
+            label: DeepSeek（#deepseek 手动）
+            match: ['#deepseek']
+            provider: ppio
+            model: deepseek/deepseek-v4.1-flash-1214
+          - id: qwen
+            label: Qwen（#qwen 手动）
+            match: ['#qwen']
+            provider: ppio
+            model: qwen/qwen4-max
+          - id: ultra
+            label: MiMo 极速（#ultra / #极速 手动）
+            match: ['#ultra', '#极速']
+            provider: xiaomi
+            model: mimo-v2.6-pro-ultraspeed
+          # ---- automatic rules: all free MiMo ----
+          - id: orchestrator
+            label: 主控 / 规划 / 仲裁
+            match: [主控, 规划, 仲裁, 统筹, 拆解, 方案, 架构, plan]
+            provider: xiaomi
+            model: mimo-v2.6-pro
+            reasoningEffort: high
+          - id: code
+            label: 代码 / 工具调用
+            match: [代码, 函数, 脚本, 重构, 调试, bug, 接口, 爬虫, 清洗, code, debug, api]
+            provider: xiaomi
+            model: mimo-v2.6-pro
+            reasoningEffort: high
+          - id: context
+            label: 长上下文 / 大文档
+            match: [文档, 合同, 研报, 代码库, 长文, 多文件, context, document]
+            provider: xiaomi
+            model: mimo-v2.6-pro
+            reasoningEffort: medium
+          - id: vision
+            label: 视觉 / 多模态
+            match: [图片, 图像, 截图, 图表, 视觉, 多模态, 验货, image, vision]
+            provider: xiaomi
+            model: mimo-v2.6-pro
+            reasoningEffort: medium
+          - id: batch
+            label: 批量 / 抽取 / 摘要
+            match: [批量, 抽取, 提取, 摘要, 翻译, 日志, listing, batch, summary]
+            provider: xiaomi
+            model: mimo-v2.6-flash
+          - id: router
+            label: 意图 / 分类 / 改写
+            match: [意图, 识别, 分类, 改写, '#route']
+            provider: xiaomi
+            model: mimo-v2.6-flash

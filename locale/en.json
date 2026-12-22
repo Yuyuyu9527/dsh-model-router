@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Model Router",
+    "description": "Automatically route each model call to a different model by task type, with configurable rules.",
+    "detail": "docs/DETAIL.md"
+  }
+}

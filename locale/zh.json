@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "模型路由器",
+    "description": "按任务类型自动给每次模型调用分配不同模型，规则可配置。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}
