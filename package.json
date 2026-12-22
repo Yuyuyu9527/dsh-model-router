@@ -1,0 +1,43 @@
+{
+  "name": "@yuyuyu9527/dsh-model-router",
+  "version": "1.2.0",
+  "description": "Automatically route each model call to a different model by task type, with configurable rules.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Yuyuyu9527/dsh-model-router.git"
+  },
+  "keywords": ["dsh", "deepseek-harness", "plugin", "model-router", "model-routing"],
+  "engines": { "dsh": "^0.3.0-rc.3" },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "scripts": {
+    "test": "node tests/smoke.mjs",
+    "test:smoke": "node tests/smoke.mjs"
+  },
+  "files": [
+    "index.js",
+    "logic.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "docs"
+  ],
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  }
+}
